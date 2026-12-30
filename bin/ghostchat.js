@@ -4,13 +4,13 @@ if (Number(process.versions.node.split('.')[0]) < 18) {
   console.error('GhostChat needs Node.js 18 or newer (found ' + process.version + ').');
   process.exit(1);
 }
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const a = process.argv.slice(2);
 
 function help() {
   console.log(`GhostChat ${VERSION}  -  encrypted terminal chat, hosted by the room creator
 
-  ghostchat                       open the menu            (also: gchat, open gchat)
+  ghostchat                       open the menu            (also: gchat)
   ghostchat join <ghost://link>   join a room from an invite link
   ghostchat config                show the configuration
   ghostchat config host <ip|domain>   address written in invite links (default: auto-detect)

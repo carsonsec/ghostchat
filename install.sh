@@ -39,19 +39,11 @@ BLOCK_END='# <<< ghostchat <<<'
 add_block() {
   rc="$1"
   [ -f "$rc" ] || touch "$rc"
-  if grep -q "$BLOCK_START" "$rc" 2>/dev/null; then return 0; fi
+  awk '/# >>> ghostchat >>>/{s=1} !s{print} /# <<< ghostchat <<</{s=0}' "$rc" > "$rc.gc.tmp" && cat "$rc.gc.tmp" > "$rc"
+  rm -f "$rc.gc.tmp"
   {
-    echo ""
     echo "$BLOCK_START"
-    case ":$PATH:" in *":$BIN:"*) ;; *) echo "export PATH=\"$BIN:\$PATH\"" ;; esac
-    cat <<'FN'
-open() {
-  case "$1" in
-    gchat|ghostchat) shift; ghostchat "$@" ;;
-    *) command open "$@" ;;
-  esac
-}
-FN
+    echo "export PATH=\"$BIN:\$PATH\""
     echo "$BLOCK_END"
   } >> "$rc"
   say "shell integration added to $rc"
@@ -59,7 +51,6 @@ FN
 if [ -f "$HOME/.bashrc" ] || [ "${SHELL##*/}" != zsh ]; then add_block "$HOME/.bashrc"; fi
 if [ -f "$HOME/.zshrc" ] || [ "${SHELL##*/}" = zsh ]; then add_block "$HOME/.zshrc"; fi
 
-say "done. Open a NEW terminal (or run: . ~/.bashrc) and type:   open gchat"
-say "also available: ghostchat | gchat"
+say "done. Open a NEW terminal (or run: . ~/.bashrc) and type:   ghostchat  or  gchat"
 [ "$IS_TERMUX" = 1 ] && say "Termux tip: run  termux-wake-lock  so background rooms survive with the screen off."
 exit 0

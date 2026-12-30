@@ -1,10 +1,16 @@
-# GhostChat v1.0.0
+# GhostChat v1.0.1
 
 Encrypted chat on terminal with up to 4 levels of security. Need **Node.js 18+** (the installer installs it if it is missing).
 After installation open a **New Terminal** and type:
 
 ```
-"open gchat" or "gchat"
+ghostchat
+```
+
+or
+
+```
+gchat
 ```
 
 Repo: https://github.com/carsonsec/ghostchat
