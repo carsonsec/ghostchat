@@ -53,9 +53,15 @@ git clone https://github.com/carsonsec/ghostchat.git ~/ghostchat
 bash ~/ghostchat/install.sh
 ```
 
-## Windows (WSL / Ubuntu)
+---
 
-Open Ubuntu from WSL and follow the section **Kali / Parrot / Ubuntu / Debian**.
+## Update
+
+```sh
+git -C ~/ghostchat -c core.fileMode=false pull && bash ~/ghostchat/install.sh
+```
+
+Then open a **New Terminal**.
 
 ---
 
